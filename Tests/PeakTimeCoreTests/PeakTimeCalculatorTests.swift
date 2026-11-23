@@ -8,7 +8,7 @@ final class PeakTimeCalculatorTests: XCTestCase {
         return cal.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
     }
 
-    // MARK: - User's table (winter time, UTC−8)
+    // MARK: - Winter schedule (UTC−8)
 
     func testSaturdayAfternoonIsCheap() {
         XCTAssertEqual(PeakTimeCalculator.zone(at: dateIn(2026, 11, 21, 17, 15)), .cheap)
@@ -85,7 +85,7 @@ final class PeakTimeCalculatorTests: XCTestCase {
     func testHolidayHasNoPeakAheadUntilHolidayEnds() {
         // 1 Oct 2026 (holiday). On the night of 2 Oct it is already Saturday in UTC → off-peak.
         // 5–7 Oct are still holidays, so the first real peak is
-        // Wednesday 7 Oct at 18:00 locally (Thursday 8 Oct 01:00 UTC).
+        // Wednesday 7 Oct at 18:00 local (Thursday 8 Oct 01:00 UTC).
         let peak = PeakTimeCalculator.nextPeakStart(after: dateIn(2026, 10, 1, 19, 0))
         XCTAssertNotNil(peak)
         XCTAssertEqual(peak, dateIn(2026, 10, 7, 18, 0))
